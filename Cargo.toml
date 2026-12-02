@@ -1,7 +1,18 @@
 [package]
 name = "frenamer"
+authors = ["VKohai"]
 version = "0.1.0"
 edition = "2024"
+repository = "https://github.com/VKohai/FRenamer-rs"
+readme = "README.md"
+categories = ["filesystem"]
+
+[profile.release]
+opt-level = 3     # Максимальная оптимизация размера бинарного файла (или 3 для максимальной скорости)
+lto = true          # Оптимизация на этапе компоновки (Link Time Optimization) — сильно ужимает размер
+codegen-units = 1   # Улучшает оптимизацию за счет компиляции в один поток (собирается дольше)
+strip = true        # Удаляет отладочные символы из готового .exe файла
+panic = "abort"     # Убирает код раскрутки стека при панике, уменьшая вес и ускоряя выход
 
 [dependencies]
 eframe = "0.38.0"
